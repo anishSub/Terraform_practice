@@ -58,10 +58,15 @@ resource "aws_security_group" "my_security_group" {
 
 # EC2 Instance
 resource "aws_instance" "my_ec2" {
-  ami           = "ami-0c7217cdde317cfec" # Ubuntu 22.04 in us-east-1 (change if in different region)
+  ami           = "ami-0360c520857e3138f" # Ubuntu 22.04 in us-east-1 (change if in different region)
   instance_type = "t2.micro"
   key_name      = aws_key_pair.my_key.key_name
   security_groups = [aws_security_group.my_security_group.name]
+
+  root_block_device {
+    volume_size = 8
+    volume_type = "gp3"
+  }
 
   tags = {
     Name = "terraform-ec2-instance"
